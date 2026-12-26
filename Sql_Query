@@ -1,0 +1,41 @@
+ 1.SQL Query
+
+SELECT m.id, m.name,COALESCE(SUM(p.quantity), 0) AS total_quantity
+FROM meals m
+LEFT JOIN preorders p
+ON m.id = p.meal_id
+AND p.status = 'OPEN'
+AND p.order_date = ?
+GROUP BY m.id, m.name
+ORDER BY m.id;
+
+
+
+
+
+2 . JUnit
+
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+import java.util.Arrays;
+
+public class PriceTest {
+
+    @Test
+    public void testDiscount() {
+
+        Price p = Main.priceOrder(
+            Arrays.asList(new Line(1, 10000))
+        );
+
+        assertEquals(1000, p.discount);
+        assertEquals(9000, p.payable);
+
+        Price p2 = Main.priceOrder(
+            Arrays.asList(new Line(1, 9999))
+        );
+
+        assertEquals(0, p2.discount);
+    }
+}
